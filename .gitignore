@@ -12,9 +12,16 @@ data/raw/pdf/*
 data/raw/text/*
 data/interim/*
 data/processed/*
+data/final/*
+data/index/*
 logs/*
 reports/*.csv
 reports/*.md
+
+Data Manual/
+manual_sources/part1_manual_download/manual_downloads/*
+manual_sources/part1_manual_download/manual_texts/*
+manual_sources/part1_manual_download/reports/*.csv
 
 !data/raw/html_listing/.gitkeep
 !data/raw/html_detail/.gitkeep
@@ -22,5 +29,7 @@ reports/*.md
 !data/raw/text/.gitkeep
 !data/interim/.gitkeep
 !data/processed/.gitkeep
+!data/final/README.md
+!data/index/README.md
 !logs/.gitkeep
 !reports/.gitkeep

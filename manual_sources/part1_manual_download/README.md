@@ -16,6 +16,19 @@ Gunakan folder ini untuk download manual PDF kandidat KDRT Part 1.
 - needs_manual_check: 84
 - blocked: 305
 
+## Status integrasi final
+
+- Crawling data dikunci: tidak lanjut Part 2-6 dan tidak lanjut crawling tambahan.
+- `Data Manual/` diperlakukan sebagai hasil crawling manual final dari pemilik proyek.
+- 143 PDF manual berhasil dicocokkan dan diimpor ke `manual_downloads/`.
+- 143 PDF berhasil diekstrak ke teks.
+- 0 PDF manual unmatched/ambiguous setelah normalisasi nama file.
+- Dataset final terpadu tersedia di `data/processed/putusan_kdrt_final_merged.csv`.
+- Dataset siap VSM tersedia di `data/processed/putusan_kdrt_final_usable.csv`.
+- Dataset balanced tersedia di `data/processed/putusan_kdrt_final_balanced.csv`.
+- Laporan integrasi tersedia di `reports/manual_data_integration.md`.
+- Dataset locked final tersedia di `data/final/` setelah proses final lock dijalankan.
+
 ## Cara kerja manual
 
 1. Buka `download_queue_427.csv`.

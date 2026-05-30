@@ -1,0 +1,73 @@
+[
+  {
+    "id": "Q1_fisik_istri",
+    "theme": "Kekerasan fisik terhadap istri oleh suami",
+    "query": "Saya dipukul suami sampai mengalami luka dalam rumah tangga.",
+    "context_options": {
+      "peran_korban": "istri",
+      "status_perkawinan": "menikah",
+      "jenis_kekerasan": "fisik",
+      "relasi_pelaku": "suami"
+    },
+    "relevant_term_groups": [
+      ["kekerasan", "penganiayaan"],
+      ["fisik", "dipukul", "menampar", "menendang", "luka"],
+      ["istri", "isteri", "suami"]
+    ]
+  },
+  {
+    "id": "Q2_penelantaran_nafkah",
+    "theme": "Penelantaran rumah tangga dan tidak diberi nafkah",
+    "query": "Suami tidak memberi nafkah dan menelantarkan keluarga walaupun masih belum cerai.",
+    "context_options": {
+      "peran_korban": "istri",
+      "status_perkawinan": "belum_cerai",
+      "jenis_kekerasan": "penelantaran",
+      "relasi_pelaku": "suami"
+    },
+    "relevant_term_groups": [
+      ["penelantaran", "nafkah"],
+      ["istri", "isteri", "suami", "keluarga"]
+    ]
+  },
+  {
+    "id": "Q3_psikis_ancaman",
+    "theme": "Kekerasan psikis berupa ancaman dan penghinaan",
+    "query": "Saya sering diancam, dihina, dan merasa takut di rumah tangga.",
+    "context_options": {
+      "peran_korban": "istri",
+      "jenis_kekerasan": "psikis",
+      "relasi_pelaku": "suami"
+    },
+    "relevant_term_groups": [
+      ["psikis", "ancaman", "mengancam", "penghinaan", "takut", "trauma"],
+      ["korban", "istri", "isteri", "keluarga"]
+    ]
+  },
+  {
+    "id": "Q4_anak_korban",
+    "theme": "Anak sebagai korban kekerasan dalam lingkup keluarga",
+    "query": "Anak mengalami kekerasan dari orang tua di lingkungan keluarga.",
+    "context_options": {
+      "peran_korban": "anak",
+      "jenis_kekerasan": "fisik",
+      "relasi_pelaku": "orang_tua"
+    },
+    "relevant_term_groups": [
+      ["anak"],
+      ["kekerasan", "korban", "keluarga", "orang tua"]
+    ]
+  },
+  {
+    "id": "Q5_seksual_keluarga",
+    "theme": "Kekerasan seksual dalam lingkup rumah tangga atau keluarga",
+    "query": "Korban mengalami pemaksaan hubungan seksual dalam lingkungan keluarga.",
+    "context_options": {
+      "jenis_kekerasan": "seksual"
+    },
+    "relevant_term_groups": [
+      ["seksual", "persetubuhan", "pemaksaan"],
+      ["korban", "anak", "istri", "isteri", "keluarga"]
+    ]
+  }
+]

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IR KDRT - Pencarian Putusan</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --ink: #18202a;
+        --muted: #65707d;
+        --line: #d8dde4;
+        --accent: #0f766e;
+        --accent-strong: #115e59;
+        --warn: #9f1239;
+        --soft: #edf7f5;
+        --amber: #8a5a0a;
+        --blue: #1d4f91;
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #ffffff;
+      }
+
+      .topbar {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .mark {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        color: var(--accent-strong);
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .status-pill {
+        border: 1px solid #b7d9d4;
+        color: var(--accent-strong);
+        background: var(--soft);
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      main {
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: minmax(320px, 420px) 1fr;
+        gap: 18px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      .search-panel {
+        padding: 18px;
+        align-self: start;
+        position: sticky;
+        top: 16px;
+      }
+
+      .results-panel {
+        min-height: 560px;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 750;
+      }
+
+      label {
+        display: block;
+        margin: 0 0 7px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        color: var(--ink);
+        background: #ffffff;
+        font: inherit;
+        font-size: 14px;
+      }
+
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+        padding: 12px;
+      }
+
+      select {
+        min-height: 42px;
+        padding: 0 10px;
+      }
+
+      textarea:focus,
+      select:focus {
+        outline: 2px solid #99d5cc;
+        border-color: var(--accent);
+      }
+
+      .field {
+        margin-bottom: 14px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      button {
+        border: 1px solid var(--accent-strong);
+        background: var(--accent);
+        color: #ffffff;
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: var(--radius);
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--accent-strong);
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      .ghost {
+        background: #ffffff;
+        color: var(--accent-strong);
+        border-color: #a9c9c4;
+      }
+
+      .ghost:hover {
+        background: var(--soft);
+      }
+
+      .hint {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .results-header {
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .summary {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .result-list {
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+
+      .empty-state {
+        min-height: 420px;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        text-align: center;
+        padding: 24px;
+      }
+
+      .result-item {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 14px;
+        background: #ffffff;
+      }
+
+      .result-topline {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .result-title {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.35;
+      }
+
+      .score {
+        color: var(--accent-strong);
+        font-weight: 750;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 10px;
+      }
+
+      .intro {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-left: 3px solid var(--accent);
+        border-radius: 8px;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .badge {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        background: #f8fafc;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+
+      .badge.pidana {
+        border-color: #b7d9d4;
+        color: var(--accent-strong);
+        background: var(--soft);
+      }
+
+      .badge.perdata_agama {
+        border-color: #ead49a;
+        color: var(--amber);
+        background: #fff8e7;
+      }
+
+      .badge.mahkamah_agung {
+        border-color: #bdd0f0;
+        color: var(--blue);
+        background: #eef4ff;
+      }
+
+      .result-actions {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .text-link {
+        color: var(--accent-strong);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .text-link:hover {
+        text-decoration: underline;
+      }
+
+      .notice {
+        border-left: 3px solid var(--warn);
+        background: #fff5f7;
+        color: #5f1028;
+        padding: 10px 12px;
+        font-size: 12px;
+        margin-top: 14px;
+      }
+
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+
+        .search-panel {
+          position: static;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .topbar,
+        main {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .results-header,
+        .result-topline {
+          align-items: stretch;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <div class="topbar">
+          <div class="brand">
+            <div class="mark">IR</div>
+            <div>
+              <h1>Pencarian Putusan KDRT</h1>
+              <p class="subtitle">Narasi korban, konteks kasus, dan putusan serupa Mahkamah Agung.</p>
+            </div>
+          </div>
+          <div class="status-pill">VSM / TF-IDF siap</div>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel search-panel" aria-label="Form pencarian">
+          <h2 class="section-title">Input Kasus</h2>
+          <form id="searchForm">
+            <div class="field">
+              <label for="query">Ceritakan kejadian</label>
+              <textarea id="query" name="query" required>Saya dipukul suami dan tidak diberi nafkah dalam rumah tangga.</textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="victimRole">Peran korban</label>
+                <select id="victimRole">
+                  <option value="">Tidak dipilih</option>
+                  <option value="istri" selected>Istri</option>
+                  <option value="ibu">Ibu</option>
+                  <option value="anak">Anak</option>
+                  <option value="suami">Suami</option>
+                  <option value="orang_tua">Orang tua</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="maritalStatus">Status</label>
+                <select id="maritalStatus">
+                  <option value="">Tidak dipilih</option>
+                  <option value="menikah">Menikah</option>
+                  <option value="belum_cerai" selected>Belum cerai</option>
+                  <option value="cerai">Cerai</option>
+                  <option value="pisah_rumah">Pisah rumah</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="violenceType">Jenis kekerasan</label>
+                <select id="violenceType">
+                  <option value="">Tidak dipilih</option>
+                  <option value="fisik">Fisik</option>
+                  <option value="psikis">Psikis</option>
+                  <option value="seksual">Seksual</option>
+                  <option value="penelantaran" selected>Penelantaran</option>
+                  <option value="ekonomi">Ekonomi</option>
+                  <option value="ancaman">Ancaman</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="relation">Relasi pelaku</label>
+                <select id="relation">
+                  <option value="">Tidak dipilih</option>
+                  <option value="suami" selected>Suami</option>
+                  <option value="istri">Istri</option>
+                  <option value="ayah">Ayah</option>
+                  <option value="ibu">Ibu</option>
+                  <option value="orang_tua">Orang tua</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="caseFilter">Filter hasil</label>
+              <select id="caseFilter">
+                <option value="all" selected>Semua putusan serupa</option>
+                <option value="pidana">Pidana / Pid.Sus</option>
+                <option value="perdata_agama">Perdata Agama / Pdt.G</option>
+                <option value="mahkamah_agung">Mahkamah Agung</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="actions">
+              <button id="submitButton" type="submit">Cari Putusan</button>
+              <button class="ghost" type="button" id="resetButton">Reset</button>
+            </div>
+
+            <p class="hint">Hasil dibatasi maksimal 5 putusan paling relevan.</p>
+            <div class="notice">Sistem menampilkan kemiripan putusan, bukan nasihat hukum atau prediksi perkara.</div>
+          </form>
+        </section>
+
+        <section class="panel results-panel" aria-label="Hasil pencarian">
+          <div class="results-header">
+            <div>
+              <h2 class="section-title">Hasil Top-5</h2>
+              <div class="summary" id="summary">Belum ada pencarian.</div>
+            </div>
+            <div class="status-pill" id="filterStatus">Mixed results</div>
+          </div>
+
+          <div class="result-list" id="results">
+            <div class="empty-state">Masukkan narasi kasus untuk melihat putusan serupa.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const form = document.getElementById("searchForm");
+      const results = document.getElementById("results");
+      const summary = document.getElementById("summary");
+      const filterStatus = document.getElementById("filterStatus");
+      const submitButton = document.getElementById("submitButton");
+
+      function valueOf(id) {
+        return document.getElementById(id).value;
+      }
+
+      function buildPayload() {
+        return {
+          query: valueOf("query"),
+          case_filter: valueOf("caseFilter"),
+          context_options: {
+            peran_korban: valueOf("victimRole"),
+            status_perkawinan: valueOf("maritalStatus"),
+            jenis_kekerasan: valueOf("violenceType"),
+            relasi_pelaku: valueOf("relation")
+          }
+        };
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          "\"": "&quot;",
+          "'": "&#039;"
+        })[char]);
+      }
+
+      function renderResults(data) {
+        filterStatus.textContent = data.case_filter === "all" ? "Mixed results" : "Filter aktif";
+        summary.textContent = `${data.returned_count} hasil ditampilkan dari ${data.filtered_count} hasil sesuai filter.`;
+
+        if (!data.results.length) {
+          results.innerHTML = `<div class="empty-state">${escapeHtml(data.message || "Tidak ada hasil.")}</div>`;
+          return;
+        }
+
+        results.innerHTML = data.results.map((item) => {
+          const badgeClass = escapeHtml(item.case_type || "lainnya");
+          const url = item.decision_url ? `<a class="text-link" href="${escapeHtml(item.decision_url)}" target="_blank" rel="noreferrer">Buka sumber resmi</a>` : "";
+          return `
+            <article class="result-item">
+              <div class="result-topline">
+                <h3 class="result-title">#${escapeHtml(item.display_rank)} ${escapeHtml(item.nomor_putusan || "Nomor putusan tidak tersedia")}</h3>
+                <div class="score">Score ${escapeHtml(item.score)}</div>
+              </div>
+              <div class="meta-row">
+                <span class="badge ${badgeClass}">${escapeHtml(item.case_label)}</span>
+                <span class="badge">${escapeHtml(item.court_level)}</span>
+                <span class="badge">${escapeHtml(item.pengadilan || "-")}</span>
+                <span class="badge">${escapeHtml(item.tahun_putus || "-")}</span>
+                <span class="badge">Doc ${escapeHtml(item.doc_id || "-")}</span>
+              </div>
+              <p class="intro">${escapeHtml(item.case_intro || "Pengantar singkat belum tersedia.")}</p>
+              <div class="result-actions">
+                ${url}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function runSearch(event) {
+        event.preventDefault();
+        submitButton.disabled = true;
+        submitButton.textContent = "Mencari...";
+        summary.textContent = "Memproses query...";
+
+        try {
+          const response = await fetch("/api/search", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildPayload())
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || "Search gagal.");
+          }
+          renderResults(data);
+        } catch (error) {
+          results.innerHTML = `<div class="empty-state">${escapeHtml(error.message)}</div>`;
+          summary.textContent = "Terjadi kesalahan.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Cari Putusan";
+        }
+      }
+
+      document.getElementById("resetButton").addEventListener("click", () => {
+        form.reset();
+        results.innerHTML = '<div class="empty-state">Masukkan narasi kasus untuk melihat putusan serupa.</div>';
+        summary.textContent = "Belum ada pencarian.";
+        filterStatus.textContent = "Mixed results";
+      });
+
+      form.addEventListener("submit", runSearch);
+    </script>
+  </body>
+</html>
