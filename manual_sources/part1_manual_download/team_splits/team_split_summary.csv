@@ -1,0 +1,5 @@
+assigned_to,file,total_rows,priority_1,priority_2,priority_3,priority_4,direct_pdf,detail_page,needs_manual_check,blocked
+Dinda,manual_sources/part1_manual_download/team_splits/download_queue_dinda.csv,107,1,9,21,76,1,9,21,76
+Ara,manual_sources/part1_manual_download/team_splits/download_queue_ara.csv,107,0,10,21,76,0,10,21,76
+Sukma,manual_sources/part1_manual_download/team_splits/download_queue_sukma.csv,107,0,9,21,77,0,9,21,77
+Ahmad,manual_sources/part1_manual_download/team_splits/download_queue_ahmad.csv,106,0,9,21,76,0,9,21,76

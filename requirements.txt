@@ -1,0 +1,15 @@
+requests
+beautifulsoup4
+lxml
+pandas
+numpy
+tqdm
+pyyaml
+python-slugify
+pymupdf
+pdfplumber
+scikit-learn
+joblib
+pyarrow
+rich
+pytest
