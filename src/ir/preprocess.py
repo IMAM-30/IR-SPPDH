@@ -18,7 +18,6 @@ CORPUS_COLUMNS = [
     "pengadilan",
     "tahun_putus",
     "data_source",
-    "local_pdf_path",
     "processed_text",
     "token_count",
     "source_char_count",
@@ -133,7 +132,6 @@ def build_corpus(
                 "pengadilan": row.get("pengadilan"),
                 "tahun_putus": row.get("tahun_putus"),
                 "data_source": row.get("data_source"),
-                "local_pdf_path": row.get("local_pdf_path"),
                 "processed_text": processed_text,
                 "token_count": token_count,
                 "source_char_count": row.get("char_count"),
@@ -166,4 +164,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

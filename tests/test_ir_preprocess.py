@@ -46,3 +46,4 @@ def test_build_corpus_writes_ready_to_index_rows(tmp_path: Path) -> None:
     assert corpus.loc[0, "token_count"] >= 4
     assert "dipukul" in corpus.loc[0, "processed_text"]
     assert "istri" in corpus.loc[0, "processed_text"]
+    assert "local_pdf_path" not in corpus.columns

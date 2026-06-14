@@ -7,7 +7,7 @@ from typing import Any
 
 import pandas as pd
 
-from src.crawler.utils import now_iso
+from src.common.time_utils import now_iso
 from src.ir import preprocess
 from src.ir.build_index import DEFAULT_CORPUS_PATH, DEFAULT_INDEX_DIR
 from src.ir.search import SearchEngine

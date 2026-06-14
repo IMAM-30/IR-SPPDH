@@ -9,7 +9,7 @@ import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from src.crawler.utils import now_iso
+from src.common.time_utils import now_iso
 
 
 DEFAULT_CORPUS_PATH = Path("data/index/corpus_preprocessed.csv")
@@ -29,6 +29,12 @@ REQUIRED_CORPUS_COLUMNS = [
     "processed_text",
     "token_count",
 ]
+
+EXCLUDED_METADATA_COLUMNS = {
+    "local_pdf_path",
+    "local_text_path",
+    "manual_original_path",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -79,7 +85,11 @@ def build_tfidf_index(
     metadata_path = output_dir / METADATA_PATH
     manifest_path = output_dir / MANIFEST_PATH
 
-    metadata_columns = [column for column in corpus.columns if column != "processed_text"]
+    metadata_columns = [
+        column
+        for column in corpus.columns
+        if column != "processed_text" and column not in EXCLUDED_METADATA_COLUMNS
+    ]
     metadata = corpus[metadata_columns].copy()
     metadata.insert(0, "vector_row", range(len(metadata)))
 
@@ -141,4 +151,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

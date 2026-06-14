@@ -18,6 +18,7 @@ def test_build_index_outputs_matrix_vectorizer_metadata_and_manifest(tmp_path: P
                 "pengadilan": "PN TEST",
                 "tahun_putus": "2024",
                 "data_source": "manual_import",
+                "local_pdf_path": "stale-local-file.pdf",
                 "processed_text": "kekerasan fisik istri dipukul suami",
                 "token_count": 6,
             },
@@ -42,5 +43,6 @@ def test_build_index_outputs_matrix_vectorizer_metadata_and_manifest(tmp_path: P
     assert matrix.shape[0] == 2
     assert matrix.shape[1] > 0
     assert metadata["doc_id"].tolist() == ["doc-1", "doc-2"]
+    assert "local_pdf_path" not in metadata.columns
     assert outputs["vectorizer"].exists()
     assert outputs["manifest"].exists()
